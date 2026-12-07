@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { products, releases } = Route.useLoaderData();
   const list = Array.isArray(releases) ? releases : [];
-  const version = list[0]?.version;
+  const version = list[0]?.version_label || list[0]?.version;
 
   return (
     <>

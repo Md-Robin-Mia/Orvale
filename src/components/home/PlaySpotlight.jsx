@@ -31,7 +31,7 @@ export default function PlaySpotlight({ version }) {
               <span className="rounded-full border border-ink-foreground/15 px-3 py-1">One tap</span>
               {version && (
                 <span className="rounded-full border border-ink-foreground/15 px-3 py-1">
-                  v{version}
+                    {version}
                 </span>
               )}
             </div>

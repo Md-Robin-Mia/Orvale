@@ -17,13 +17,14 @@ export const PRODUCTS = [
 
 export const RELEASES = [
   {
-    id: "provided-orvale-play-debug",
+    id: "orvale-play-latest",
     arch: "universal",
-    version: "debug",
-    version_label: "Debug build",
-    file_size: "22.7 MB",
-    sha256: "ECDF64E4DD00B6F7431962E85000752A0BA12F5C81996BF3DBECD55527F2A9BC",
-    download_url: "/orvale-play-debug.apk",
+    version: "latest",
+    version_label: "Latest build",
+    file_name: "OrvalePlay.apk",
+    file_size: "16.3 MB",
+    sha256: "B9B7AB7E5D59E9F0033628740CF757D3CFBAA8C765CC119D05AD0835CE579DAD",
+    download_url: "/orvale-play.apk",
   },
 ];
 

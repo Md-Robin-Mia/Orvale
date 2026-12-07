@@ -40,10 +40,12 @@ export default function ReleasePanel({ releases }) {
                 {ARCH_LABELS[release.arch] ?? release.arch}
               </p>
               <p className="mt-0.5 text-xs text-muted-foreground md:hidden">
-                v{release.version} · {release.file_size}
+                {release.version_label || `v${release.version}`} · {release.file_size}
               </p>
             </div>
-            <p className="hidden text-sm text-muted-foreground md:block">v{release.version}</p>
+            <p className="hidden text-sm text-muted-foreground md:block">
+              {release.version_label || `v${release.version}`}
+            </p>
             <p className="hidden text-sm text-muted-foreground md:block">{release.file_size}</p>
             <Link
               to="/download"

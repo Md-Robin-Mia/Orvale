@@ -38,7 +38,7 @@ export default function ReleaseRow({ release }) {
         {release.download_url ? (
           <a
             href={release.download_url}
-            download={`orvale-play-${release.version}-${release.arch}.apk`}
+            download={release.file_name || `orvale-play-${release.version}-${release.arch}.apk`}
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground transition hover:brightness-95"
           >
