@@ -1,11 +1,17 @@
 import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import base44 from "@base44/vite-plugin";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { nitro } from "nitro/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// Every runtime dependency is bundled at startup, for the browser and the SSR worker: one first imported
+const isVercel = process.env.VERCEL === "1" || process.env.VERCEL === "true";
+const projectRoot = dirname(fileURLToPath(import.meta.url));
+
+// Every runtime dependency is bundled at startup, for the browser and the SSR server: one first imported
 // mid-session makes Vite re-bundle, and a page rendered meanwhile on the server loads a second React.
 // Not listed: React itself, the TanStack Start/Router framework (its plugin bundles it) and build-time plugins.
 const NOT_PREBUNDLED = new Set(["react", "react-dom", "@base44/vite-plugin", "@tanstack/react-start", "@tanstack/react-router", "@tanstack/react-router-ssr-query", "tailwindcss-animate"]);
@@ -23,17 +29,50 @@ const BROWSER_PREBUNDLE = [
   "seroval", "seroval-plugins/web", "cookie-es",
 ];
 
+const vercelAliases = new Map([
+  ["@/lib/auth-middleware", resolve(projectRoot, "src/lib/auth-middleware.vercel.js")],
+  ["@/lib/error-capture.server", resolve(projectRoot, "src/lib/error-capture.vercel.js")],
+]);
+const vercelAdapter = {
+  name: "orvale-vercel-adapter",
+  enforce: "pre",
+  resolveId(source) {
+    if (!isVercel) return null;
+    const normalizedSource = source.replaceAll("\\", "/");
+    const directMatch = vercelAliases.get(source);
+    if (directMatch) return directMatch;
+
+    for (const [moduleName, replacement] of vercelAliases) {
+      const sourceSuffix = moduleName.slice(1);
+      if (
+        normalizedSource.endsWith(sourceSuffix) ||
+        normalizedSource.endsWith(`${sourceSuffix}.js`)
+      ) {
+        return replacement;
+      }
+    }
+
+    return null;
+  },
+};
+
 export default defineConfig({
+  server: {
+    watch: {
+      ignored: ["**/.git/**", "**/.vercel/**", "**/dist/**", "**/node_modules/**"],
+    },
+  },
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
     ssr: {
       optimizeDeps: { include: PREBUNDLE },
-      // Source maps for the Worker only, never served: they let Base44 point an error's stack at the app's own
-      // files. Without the sources, so the app's code isn't copied into them. The browser build gets none.
+      // Server-only source maps are never served. Without their sources, the app's code isn't copied into them.
+      // The browser build gets none.
       build: { sourcemap: true, rolldownOptions: { output: { sourcemapExcludeSources: true } } },
     },
   },
   plugins: [
+    ...(isVercel ? [vercelAdapter] : []),
     base44({
       hmrNotifier: true,
       navigationNotifier: true,
@@ -41,8 +80,9 @@ export default defineConfig({
       visualEditAgent: true,
     }),
     // No inspector: a restarted dev server would race the old one for port 9229 and crash.
-    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
+    ...(!isVercel ? [cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false })] : []),
     tanstackStart({ srcDirectory: "src" }),
+    ...(isVercel ? [nitro()] : []),
     react(),
   ],
 });

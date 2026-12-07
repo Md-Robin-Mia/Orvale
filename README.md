@@ -32,6 +32,23 @@ base44 deploy         # or publish from the Base44 builder
 
 There is no `index.html`: the HTML document is rendered on the server from `src/routes/__root.jsx`. The build runs through the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), so dev and build both execute server code in `workerd`.
 
+## Deploy on Vercel
+
+The Vercel build uses Nitro and Vercel Functions for server rendering and server functions. Vercel sets `VERCEL` automatically; do not set it manually. The Base44 backend stays hosted by Base44, so a separate Render service is not needed.
+
+1. Deploy or link the Base44 app from the project root:
+
+   ```bash
+   npx base44@latest login
+   npx base44@latest link
+   npx base44@latest deploy
+   ```
+
+2. In Vercel, choose **Add New → Project**, import `Md-Robin-Mia/Orvale`, and deploy the `main` branch.
+3. In the Vercel project settings, add `VITE_BASE44_APP_ID` using the app ID from the Base44 editor URL, for Production and Preview, then redeploy.
+
+The app ID is public configuration, not a secret. Do not put private tokens in any `VITE_*` variable. Base44's `Product` and `Release` entities need anonymous read access for the public catalogue and download page. Check `/`, `/products`, and `/download` after deployment.
+
 ## How the pieces fit
 
 - **Pages** are files in `src/routes/`. A route's `loader` runs on the server for a document request and in the browser for a client navigation; `Route.useLoaderData()` gives the component the resolved data.
