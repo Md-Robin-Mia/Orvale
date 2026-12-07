@@ -1,0 +1,70 @@
+{
+  "name": "Release",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Version number, for example 0.6.1"
+    },
+    "arch": {
+      "type": "string",
+      "enum": [
+        "arm64",
+        "arm32",
+        "universal"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "description": "Build variant architecture"
+    },
+    "file_size": {
+      "type": "string",
+      "description": "Download size, for example 24.8 MB"
+    },
+    "sha256": {
+      "type": "string",
+      "description": "SHA-256 checksum of the APK file"
+    },
+    "download_url": {
+      "type": "string",
+      "description": "Direct link to the APK file"
+    },
+    "release_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Release highlights, one per line"
+    },
+    "is_current": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "version",
+    "arch"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
