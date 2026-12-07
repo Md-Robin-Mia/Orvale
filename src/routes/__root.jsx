@@ -2,7 +2,6 @@ import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-r
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/lib/AuthContext";
 import { Base44Scripts } from "base44:document";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -34,7 +33,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <AuthProvider>
+    <>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-1">
@@ -43,7 +42,7 @@ function RootComponent() {
         <SiteFooter />
       </div>
       <Toaster />
-    </AuthProvider>
+    </>
   );
 }
 
@@ -55,7 +54,7 @@ function RootDocument({ children }) {
       </head>
       <body data-react-root="true">
         {children}
-        <Base44Scripts />
+        {import.meta.env.VITE_ORVALE_VERCEL_DEPLOYMENT !== "true" && <Base44Scripts />}
         <Scripts />
       </body>
     </html>

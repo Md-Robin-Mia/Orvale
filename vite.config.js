@@ -57,6 +57,9 @@ const vercelAdapter = {
 };
 
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_ORVALE_VERCEL_DEPLOYMENT": JSON.stringify(isVercel ? "true" : "false"),
+  },
   server: {
     watch: {
       ignored: ["**/.git/**", "**/.vercel/**", "**/dist/**", "**/node_modules/**"],

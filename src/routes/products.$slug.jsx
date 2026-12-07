@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import ProductLogo from "@/components/ProductLogo";
-import { getProductBySlug } from "@/lib/server-fns";
+import { getProductBySlug } from "@/lib/catalog";
 
 const STATUS = {
   live: { label: "Live", className: "bg-accent text-accent-foreground" },
@@ -10,8 +10,8 @@ const STATUS = {
 };
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: async ({ params }) => {
-    const product = await getProductBySlug({ data: { slug: params.slug } });
+  loader: ({ params }) => {
+    const product = getProductBySlug(params.slug);
     if (!product) throw notFound();
     return product;
   },

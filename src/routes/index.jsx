@@ -6,7 +6,7 @@ import PlaySpotlight from "@/components/home/PlaySpotlight";
 import FeatureGrid from "@/components/home/FeatureGrid";
 import AudienceStrip from "@/components/home/AudienceStrip";
 import CtaBand from "@/components/home/CtaBand";
-import { listProducts, listReleases } from "@/lib/server-fns";
+import { PRODUCTS, RELEASES } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,10 +19,7 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  loader: async () => ({
-    products: await listProducts(),
-    releases: await listReleases(),
-  }),
+  loader: () => ({ products: PRODUCTS, releases: RELEASES }),
   component: Home,
 });
 

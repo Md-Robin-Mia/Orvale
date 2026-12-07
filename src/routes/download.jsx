@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { listReleases } from "@/lib/server-fns";
+import { RELEASES } from "@/lib/catalog";
 import ReleaseRow from "@/components/download/ReleaseRow";
 import InstallNotes from "@/components/download/InstallNotes";
 
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/download")({
       },
     ],
   }),
-  loader: () => listReleases(),
+  loader: () => RELEASES,
   component: DownloadPage,
 });
 

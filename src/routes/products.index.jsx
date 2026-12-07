@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import ProductCard from "@/components/products/ProductCard";
-import { listProducts } from "@/lib/server-fns";
+import { PRODUCTS } from "@/lib/catalog";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/products/")({
       },
     ],
   }),
-  loader: () => listProducts(),
+  loader: () => PRODUCTS,
   component: ProductsPage,
 });
 
