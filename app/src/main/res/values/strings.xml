@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orvale</string>
+
+    <!-- Navigation & Chrome -->
+    <string name="nav_home">Home</string>
+    <string name="nav_products">Products</string>
+    <string name="nav_download">Download</string>
+    <string name="cd_brand_mark">Orvale</string>
+    <string name="cd_orvale_play_mark">Orvale Play icon</string>
+    <string name="cd_switch_to_dark">Switch to dark theme</string>
+    <string name="cd_switch_to_light">Switch to light theme</string>
+    <string name="cd_back_to_products">All products</string>
+    <string name="cd_copy_checksum">Copy SHA-256 checksum</string>
+    <string name="cd_open_product">Open product details</string>
+
+    <!-- Home Screen -->
+    <string name="hero_eyebrow">ORVALE · APPS FOR ANDROID</string>
+    <string name="hero_title">Small apps. Sharp focus</string>
+    <string name="hero_body">Orvale builds focused Android apps that do one job well. Orvale Play, our live TV app, is streaming today. More products are on the way.</string>
+    <string name="hero_cta_explore">Explore products</string>
+    <string name="hero_cta_get_play">Get Orvale Play</string>
+    <string name="hero_footnote">Orvale Play · Android 8.0+</string>
+    <string name="now_playing">Now playing</string>
+
+    <string name="products_eyebrow">PRODUCTS</string>
+    <string name="products_home_title">What Orvale builds</string>
+    <string name="products_home_subtitle">Every Orvale product does one job well. Open one to see what it does and where to get it.</string>
+    <string name="more_on_the_way_title">More on the way</string>
+    <string name="more_on_the_way_body">New Orvale products will appear here as they ship.</string>
+
+    <string name="values_eyebrow">WHY ORVALE</string>
+    <string name="values_title">A company you can install</string>
+
+    <string name="spotlight_eyebrow">FEATURED PRODUCT</string>
+    <string name="spotlight_body">Live TV for Android. Open the app, pick a channel, and press play. No sign-up, no subscription, no clutter.</string>
+    <string name="spotlight_chip_no_signup">No sign-up</string>
+    <string name="spotlight_chip_one_tap">One tap</string>
+    <string name="download_for_android">Download for Android</string>
+
+    <string name="features_eyebrow">FEATURES</string>
+    <string name="features_title">Pick a channel. Press play. Done</string>
+
+    <string name="audience_eyebrow">WHO IT\'S FOR</string>
+    <string name="audience_title">Made for the way you watch</string>
+    <string name="audience_subtitle">One small app, four kinds of evening. Switch channels whenever your mood changes.</string>
+
+    <string name="cta_eyebrow">GET THE BUILD</string>
+    <string name="cta_title">Every channel you watch, one tap away</string>
+    <string name="cta_body">Free to download for Android 8.0 and newer. Check the checksum, install, and start watching.</string>
+
+    <!-- Products Screen -->
+    <string name="products_page_title">Everything Orvale makes</string>
+    <string name="products_page_subtitle">One company, a short list of focused Android tools. Orvale Play is live today, and new products land here as they ship.</string>
+
+    <!-- Product Detail -->
+    <string name="detail_status">Status</string>
+    <string name="detail_platform">Platform</string>
+    <string name="detail_company">Company</string>
+    <string name="detail_company_name">Orvale</string>
+    <string name="status_live">Live</string>
+    <string name="status_beta">Beta</string>
+    <string name="status_coming_soon">Coming soon</string>
+    <string name="product_not_found">Product not found</string>
+
+    <!-- Download Center -->
+    <string name="download_eyebrow">ANDROID APK</string>
+    <string name="download_title">Download center</string>
+    <string name="download_apk">Download APK</string>
+    <string name="link_coming_soon">Link coming soon</string>
+    <string name="sha256_label">SHA-256</string>
+    <string name="checksum_copied">SHA-256 checksum copied</string>
+    <string name="verify_local_apk">Verify local APK</string>
+    <string name="verifying_apk">Computing SHA-256…</string>
+    <string name="apk_verified_match">Checksum verified — exact SHA-256 match.</string>
+    <string name="apk_verified_mismatch">Checksum mismatch! Do not install this file.</string>
+    <string name="apk_verify_error">Could not read the selected file.</string>
+    <string name="download_security_note">Install only files you downloaded from this source, and compare the checksum if you got the APK from somewhere else.</string>
+    <string name="compat_eyebrow">Compatibility</string>
+    <string name="install_steps_eyebrow">Before you install</string>
+    <string name="download_dialog_title">Get %1$s</string>
+    <string name="download_dialog_body">This release references %1$s (%2$s). If you already downloaded the APK to your device, verify its SHA-256 checksum below before installing.</string>
+    <string name="close">Close</string>
+
+    <!-- Footer -->
+    <string name="footer_description">Orvale builds focused Android apps. Orvale Play, our live TV app, is streaming today and new products are on the way.</string>
+    <string name="footer_copyright">© 2026 Orvale. All rights reserved.</string>
+    <string name="footer_attribution">Orvale Play is a product of Orvale.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Orvale",
+  "description": "Orvale builds focused Android apps. Explore Orvale Play, browse product highlights, and verify APK releases with SHA-256.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
